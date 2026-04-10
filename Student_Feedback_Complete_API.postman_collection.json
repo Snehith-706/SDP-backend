@@ -1,0 +1,183 @@
+{
+  "info": {
+    "_postman_id": "student-feedback-complete",
+    "name": "Student Feedback System - Complete API",
+    "description": "Complete API for Student Feedback and Evaluation System with submissions and analytics",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"name\": \"Admin User\", \"email\": \"admin@example.com\", \"password\": \"password123\", \"role\": \"ADMIN\"}"},
+            "url": {"raw": "http://localhost:8080/api/auth/register", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "auth", "register"]}
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}],
+            "body": {"mode": "raw", "raw": "{\"email\": \"admin@example.com\", \"password\": \"password123\"}"},
+            "url": {"raw": "http://localhost:8080/api/auth/login", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "auth", "login"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Courses",
+      "item": [
+        {
+          "name": "Create Course",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}],
+            "body": {"mode": "raw", "raw": "{\"courseName\": \"Java 101\", \"courseCode\": \"JAVA101\", \"description\": \"Introduction to Java\"}"},
+            "url": {"raw": "http://localhost:8080/api/courses", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "courses"]}
+          }
+        },
+        {
+          "name": "Get All Courses",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "http://localhost:8080/api/courses", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "courses"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Instructors",
+      "item": [
+        {
+          "name": "Create Instructor",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}],
+            "body": {"mode": "raw", "raw": "{\"name\": \"Dr. John Smith\", \"email\": \"john@university.edu\", \"department\": \"Computer Science\"}"},
+            "url": {"raw": "http://localhost:8080/api/instructors", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "instructors"]}
+          }
+        },
+        {
+          "name": "Get All Instructors",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "http://localhost:8080/api/instructors", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "instructors"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Feedback Forms",
+      "item": [
+        {
+          "name": "Create Feedback Form",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}],
+            "body": {"mode": "raw", "raw": "{\"title\": \"Java Course Feedback\", \"description\": \"Feedback for Java 101\", \"courseId\": 1, \"instructorId\": 1}"},
+            "url": {"raw": "http://localhost:8080/api/forms", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "forms"]}
+          }
+        },
+        {
+          "name": "Get All Forms",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "http://localhost:8080/api/forms", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "forms"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Questions",
+      "item": [
+        {
+          "name": "Create Question (RATING)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}],
+            "body": {"mode": "raw", "raw": "{\"questionText\": \"How satisfied are you with the course?\", \"questionType\": \"RATING\", \"feedbackFormId\": 1, \"questionOrder\": 1}"},
+            "url": {"raw": "http://localhost:8080/api/questions", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "questions"]}
+          }
+        },
+        {
+          "name": "Create Question (TEXT)",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}],
+            "body": {"mode": "raw", "raw": "{\"questionText\": \"What improvements would you suggest?\", \"questionType\": \"TEXT\", \"feedbackFormId\": 1, \"questionOrder\": 2}"},
+            "url": {"raw": "http://localhost:8080/api/questions", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "questions"]}
+          }
+        },
+        {
+          "name": "Get All Questions",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "http://localhost:8080/api/questions", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "questions"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Feedback Submissions",
+      "item": [
+        {
+          "name": "Submit Feedback",
+          "request": {
+            "method": "POST",
+            "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "Authorization", "value": "Bearer {{token}}"}],
+            "body": {"mode": "raw", "raw": "{\"studentId\": 1, \"feedbackFormId\": 1, \"answers\": [{\"questionId\": 1, \"ratingAnswer\": 5}, {\"questionId\": 2, \"textAnswer\": \"Great course!\"}]}"},
+            "url": {"raw": "http://localhost:8080/api/submissions", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "submissions"]}
+          }
+        },
+        {
+          "name": "Get All Submissions",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "http://localhost:8080/api/submissions", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "submissions"]}
+          }
+        },
+        {
+          "name": "Get Submissions by Form",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "http://localhost:8080/api/submissions/form/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "submissions", "form", "1"]}
+          }
+        },
+        {
+          "name": "Get Submissions by Student",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "http://localhost:8080/api/submissions/student/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "submissions", "student", "1"]}
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Get Question Analytics",
+          "request": {
+            "method": "GET",
+            "header": [{"key": "Authorization", "value": "Bearer {{token}}"}],
+            "url": {"raw": "http://localhost:8080/api/analytics/question/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "analytics", "question", "1"]}
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [{"key": "token", "value": "", "type": "string"}]
+}
+
